@@ -1,0 +1,224 @@
+{
+  "main": {
+    "id": "146ecb0326389549",
+    "type": "split",
+    "children": [
+      {
+        "id": "5b170772d37639d3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6d9d1c6ec7f23b7b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "11-payment-system.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "11-payment-system"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "0ede7cdd240130e9",
+    "type": "split",
+    "children": [
+      {
+        "id": "e25f494bd6231e73",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4dbd5c854d875ab5",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "6428e3a58c580ad5",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "938be99bb6127d4b",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "19e87fba0bb02330",
+    "type": "split",
+    "children": [
+      {
+        "id": "8891b1dfa36ba925",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bf20e795e29342ea",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "markdown/03-google-maps.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "3da1d6ad3a0e2587",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "markdown/03-google-maps.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "509fc7e3eb28370e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "e56538c8b455c282",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "c5ecbe554348c15c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "markdown/03-google-maps.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "6d9d1c6ec7f23b7b",
+  "lastOpenFiles": [
+    "13-stock-exchange.md",
+    "01-proximity-service.md",
+    "00-front-matter.md",
+    "README.md",
+    "markdown/11-payment-system.md",
+    "15-index.md",
+    "14-afterword.md",
+    "12-digital-wallet.md",
+    "11-payment-system.md",
+    "10-real-time-gaming-leaderboard.md",
+    "09-s3-like-object-storage.md",
+    "08-distributed-email-service.md",
+    "07-hotel-reservation-system.md",
+    "06-ad-click-event-aggregation.md",
+    "05-metrics-monitoring-and-alerting-system.md",
+    "04-distributed-message-queue.md",
+    "03-google-maps.md",
+    "02-nearby-friends.md",
+    "assets/tab_9_3.png",
+    "assets/tab_8_2.png",
+    "assets/tab_8_1.png",
+    "assets/tab_6_15.png",
+    "assets/tab_6_14.png",
+    "assets/tab_6_13.png",
+    "assets/tab_1_9.png",
+    "assets/tab_1_3.png",
+    "assets/tab_1_10.png",
+    "assets/fig_9_9.png",
+    "assets",
+    "markdown/03-google-maps.md"
+  ]
+}
