@@ -27,7 +27,7 @@ related:
 
 In this chapter, we design a payment system. E-commerce has exploded in popularity across the world in recent years. What makes every transaction possible is a payment system running behind the scenes. A reliable, scalable, and flexible payment system is essential.
 
-What is a payment system? According to Wikipedia, "a payment system is any system used to settle financial transactions through the transfer of monetary value. This includes the institutions, instruments, people, rules, procedures, standards, and technologies that make its exchange possible" [1].
+What is a payment system? According to Wikipedia, "a payment system is any system used to settle financial transactions through the transfer of monetary value. This includes the institutions, instruments, people, rules, procedures, standards, and technologies that make its exchange possible" [^1].
 
 A payment system is easy to understand on the surface but is also intimidating for many developers to work on. A small slip could potentially cause significant revenue loss and destroy credibility among users. But fear not! In this chapter, we demystify payment systems.
 
@@ -57,7 +57,7 @@ A payment system can mean very different things to different people. Some may th
 
 **Candidate:** How many payment transactions per day?
 
-**Interviewer:** 1 million transactions per day. 
+**Interviewer:** 1 million transactions per day.
 
 **Candidate:** Do we need to support the pay-out flow, which an e-commerce site like Amazon uses to pay sellers every month?
 
@@ -93,16 +93,16 @@ At a high level, the payment flow is broken down into two steps to reflect hot. 
 Take the e-commerce site, Amazon, as an example. After a buyer places a money flows into Amazon's bank account, which is the pay-in flow Although is in Amazon's bank account, Amazon does not own all of the money. The a substantial part of it and Amazon only works as the money custodian for a fee when the products are delivered and money is released, the balance after fee flows out from Amazon's bank account to the seller's bank account. This is the pay simplified pay-in and pay-out flows are shown in Figure 11.1.
 
 ![Figure 11.1: Simplified pay-in and pay-out flow](assets/fig_11_1.png)
-*Figure 11.1: Simplified pay-in and pay-out flow*
+_Figure 11.1: Simplified pay-in and pay-out flow_
 
 Pay-in flow the high-level design diagram for the pay-in flow is shown in Figure 11.2. Let's take a look at each component of the system.
 
 ![Figure 11.2: Pay-in flow](assets/fig_11_2.png)
-*Figure 11.2: Pay-in flow*
+_Figure 11.2: Pay-in flow_
 
 Payment service
 
-The payment service accepts payment events from users and coordinates the payment process. The first thing it usually does is a risk check, assessing for compliance with regulations such as AMI,/CFI' [2], and for evidence of criminal activity such as money laundering or financing of terrorism. The payment service only processes payments that pass this risk check. Usually, the risk check service uses a third-party provider because it is very complicated and highly specialized.
+The payment service accepts payment events from users and coordinates the payment process. The first thing it usually does is a risk check, assessing for compliance with regulations such as AMI,/CFI' [^2], and for evidence of criminal activity such as money laundering or financing of terrorism. The payment service only processes payments that pass this risk check. Usually, the risk check service uses a third-party provider because it is very complicated and highly specialized.
 
 ### Payment executor
 
@@ -114,7 +114,7 @@ A PSP moves money from account A to account B. In this simplified example, the P
 
 ### Card schemes
 
-Card schemes are the organizations that process credit card operations. Well known card schemes are Visa, MasterCard, Discovery, etc. The card scheme ecosystem is very complex [3].
+Card schemes are the organizations that process credit card operations. Well known card schemes are Visa, MasterCard, Discovery, etc. The card scheme ecosystem is very complex [^3].
 
 ### Ledger
 
@@ -148,28 +148,28 @@ This endpoint executes a payment event. As mentioned above, a single payment eve
 
 Description Type The information of the buyer buyer_info json checkout-id A globally unique ID for this checkout string This could be encrypted credit card informacredit_card_info tion or a payment token. The value is PSP- json
 
-|  | specific. |  |
-| --- | --- | --- |
+|                | specific.                    |      |
+| -------------- | ---------------------------- | ---- |
 | payment_orders | A list of the payment orders | list |
 
-*Table 11.1: API request parameters (execute a payment event)*
+_Table 11.1: API request parameters (execute a payment event)_
 
 the payment_orders look like this:
 
-| Ficid | Description | "Type |
-| --- | --- | --- |
-|  | Which seller will receive the |  |
-| seller_account |  | string |
-|  | money |  |
-|  | the transaction amount for the |  |
-| amount |  | string |
-|  | order |  |
-| currency | The currency for the order | string (ISO 4217 (41) |
-|  | A globally unique ID for this |  |
-|  |  | string |
-|  | payment |  |
+| Ficid          | Description                    | "Type                 |
+| -------------- | ------------------------------ | --------------------- |
+|                | Which seller will receive the  |                       |
+| seller_account |                                | string                |
+|                | money                          |                       |
+|                | the transaction amount for the |                       |
+| amount         |                                | string                |
+|                | order                          |                       |
+| currency       | The currency for the order     | string (ISO 4217 [^4]) |
+|                | A globally unique ID for this  |                       |
+|                |                                | string                |
+|                | payment                        |                       |
 
-*Table 11.2: payment_orders*
+_Table 11.2: payment_orders_
 
 Note that the payment-order_id is globally unique. When the payment executor sends a payment request Io a third-party PSP, the payment_order_id is used by the PSP as the deduplication ID, also called the idempotency key.
 
@@ -182,7 +182,7 @@ It is recommended to keep numbers in string formal during transmission and stora
 
 `GET /v1/payments/{:id}`
 
-This endpoint returns the execution status of a single payment order based on payment_order_id. The payment API mentioned above is similar to the API of some well-known PSPs. If you are interested in a more comprehensive view of payment APIs, check out Stripe's API documentation [5].
+This endpoint returns the execution status of a single payment order based on payment_order_id. The payment API mentioned above is similar to the API of some well-known PSPs. If you are interested in a more comprehensive view of payment APIs, check out Stripe's API documentation [^5].
 
 ### The data model for payment service
 
@@ -194,30 +194,30 @@ We need two tables for the payment service: payment event and payment order When
 
 Usually. we prefer a traditional relational database with ACID transaction support over NoSQLNcwSQL. The payment event table contains detailed payment event information. *This is what it looks like:
 
-| Name | Type |
-| --- | --- |
-| checkout-id | string PK |
-| buyer _ info | string |
-| seller_info | string |
+| Name             | Type                         |
+| ---------------- | ---------------------------- |
+| checkout-id      | string PK                    |
+| buyer _ info     | string                       |
+| seller_info      | string                       |
 | credit-card_info | depends on the card provider |
-| is-payment_done | boolean |
+| is-payment_done  | boolean                      |
 
-*Table 11.3: Payment event*
+_Table 11.3: Payment event_
 
 The payment order table stores the execution status of each payment order. This is what it looks like:
 
-| Name | Type |
-| --- | --- |
-| payment_order_id | String PK |
-| buyer_account | string |
-| amount | string |
-| currency | string |
-| checkout_id | string FK |
-| payment_order_status | string |
-| ledger-updated | boolean |
-| wallet-updated | boolean |
+| Name                 | Type      |
+| -------------------- | --------- |
+| payment_order_id     | String PK |
+| buyer_account        | string    |
+| amount               | string    |
+| currency             | string    |
+| checkout_id          | string FK |
+| payment_order_status | string    |
+| ledger-updated       | boolean   |
+| wallet-updated       | boolean   |
 
-*Table 11.4: Payment order*
+_Table 11.4: Payment order_
 
 Before we dive into the tables, let's take a look at some background information.
 
@@ -234,27 +234,27 @@ Once the is SUCCESS, the paynrnt service calls the wallet service to update the 
 
 Once It is done. the next step for the payment service is to call the ledger service to update the ledger database bv updating the ledger_updated field to TRUE. all pavment orders under the same checkout_id are processed successfully. the pavmcnt service updates the is_payment_done to TRUE in the payment event table. A scheduled '0b usually runs at a fixed interval to monitor the status of the In-flight payment orders. It sends an alert when a payment order docs not finish within a threshold so that engineers can investigate it.
 
-Double-entry ledger system There JS a very important design principle in the ledger system: the double-entry principlc (also called double-entry accounting/bookkecping (61). Double-entry system is fundamental to any payment system and is key to accurate bookkeeping. It records every payment transaction into two separate ledger accounts with the same amount. One account IS debited and the other is credited with the same amount (Table 11.5).
+Double-entry ledger system There JS a very important design principle in the ledger system: the double-entry principlc (also called double-entry accounting/bookkecping [^6]). Double-entry system is fundamental to any payment system and is key to accurate bookkeeping. It records every payment transaction into two separate ledger accounts with the same amount. One account IS debited and the other is credited with the same amount (Table 11.5).
 
 | Account | Debit | Credit |
-| --- | --- | --- |
-| buyer | $1 |  |
-| seller |  | $1 |
+| ------- | ----- | ------ |
+| buyer   | $1    |        |
+| seller  |       | $1     |
 
-*Table 11.5: Double-entry system*
+_Table 11.5: Double-entry system_
 
-nie double-entry system states that the sum of all the transaction entries must be 0. One cent lost means someone else gains a cent. It provides end-to-end traceability and ensures consistency throughout the payment cycle. To find out more about implementing the double-entry system, see Square's engineering blog about immutable double-entry accounting database service
+nie double-entry system states that the sum of all the transaction entries must be 0. One cent lost means someone else gains a cent. It provides end-to-end traceability and ensures consistency throughout the payment cycle. To find out more about implementing the double-entry system, see Square's engineering blog about immutable double-entry accounting database service [^7].
 
 ### Hosted payment page
 
-Most companies prefer not to store credit card information internally because if they do, they have to deal with complex regulations such as Payment Card Industry Data Security Standard (PCI DSS) [8] in the United States. TO avoid handling credit card information, companies use hosted credit card pages provided by PSPs. For websites, it is a widget or an iframe, while for mobile applications, it may be a pre-built page from the payment SDK- Figure 11.3 illustrates an example of the checkout experience with PayPal integra- Lon. The key point here is that the PSP provides a hosted payment page that captures the customer card information directly, rather than relying on our payment service.
+Most companies prefer not to store credit card information internally because if they do, they have to deal with complex regulations such as Payment Card Industry Data Security Standard (PCI DSS) [^8] in the United States. TO avoid handling credit card information, companies use hosted credit card pages provided by PSPs. For websites, it is a widget or an iframe, while for mobile applications, it may be a pre-built page from the payment SDK- Figure 11.3 illustrates an example of the checkout experience with PayPal integra- Lon. The key point here is that the PSP provides a hosted payment page that captures the customer card information directly, rather than relying on our payment service.
 
 ![Figure 11.3: Hosted pay with PayPal page](assets/fig_11_3.png)
-*Figure 11.3: Hosted pay with PayPal page*
+_Figure 11.3: Hosted pay with PayPal page_
 
 Pay-out flow the components of the pay-out flow are very similar to the pay-in flow One difference is that instead of using PSP to move money from the buyer's credit card to the e-commerce website's bank account, the pay-out flow uses a third-party pay-out provider to move money from the e-commerce website's bank account to the seller's bank account.
 
-Usually, the payment system uses third-party account payable providers like Tipalti (9] to handle pay-outs. Tiere are a lot of bookkeeping and regulatory requirements with pay-outs as well.
+Usually, the payment system uses third-party account payable providers like Tipalti [^9] to handle pay-outs. Tiere are a lot of bookkeeping and regulatory requirements with pay-outs as well.
 
 ## Step 3 - Design Deep Dive
 
@@ -281,25 +281,25 @@ I. If a company can safely store sensitive payment information and chooses to do
 We use Figure 11,4 to explain how the hosted payment page works in detail.
 
 ![Figure 11.4: Hosted payment flow](assets/fig_11_4.png)
-*Figure 11.4: Hosted payment flow*
+_Figure 11.4: Hosted payment flow_
 
 We omitted the payment executor, ledger, and wallet in Figure 11.4 for simplicity. The payment service orchestrates the whole payment process.
 
 l. The user clicks the "checkout" button in the client browser. The client calls the payment service with the payment order information.
 
-2. After receiving the payment order information, the payment service sends a payment registration request to the PSP. This registration request contains payment information. such as the amount, currency, expiration date of the payment request, and the redirect URL. Because a payment order should be registered only once. there is a UUID field to ensure the exactly-once registration. This UUID is also called nonce [10). Usually, this UUID is the ID of the payment order.
+2. After receiving the payment order information, the payment service sends a payment registration request to the PSP. This registration request contains payment information. such as the amount, currency, expiration date of the payment request, and the redirect URL. Because a payment order should be registered only once. there is a UUID field to ensure the exactly-once registration. This UUID is also called nonce [^10]. Usually, this UUID is the ID of the payment order.
 3. The PSP returns a token back to the payment service. A token is a UUID on the PSP side that uniquely identifies the payment registration. We can examine the payment registration and the payment execution status later using this token,
 4. The payment service stores the token in the database before calling the PSP-hosted payment page.
 5. Once the token is persisted, the client displays a PSP-hosted payment page. Mobile applications usually use the PSP's SDK integration for this functionality. Here we use Stripe's web integration as an example (Figure 11.5). Stripe provides a JavaScript library that displays the payment UI, collects sensitive payment information, and calls the PSP directly to complete the payment. Sensitive payment information is collected by Stripe. It never reaches our payment system. The hosted payment page usually needs two pieces of information:
 
-(a) The token we received in step 4. The PSP's javascript code uses the token to retrieve detailed information about the payment request from the PSP's backend. One important piece of information is how much money to collect. (b) Another important piece of information is the redirect URL. This is the web page URL that is called when the payment is complete. When the PSP's JavaScript finishes the payment, it redirects the browser to the redirect URL. Usually, the redirect URL is an e-commerce web page that shows the status of the checkout. Note that the redirect URL is different from the webhook [11] URL in step 9.
+(a) The token we received in step 4. The PSP's javascript code uses the token to retrieve detailed information about the payment request from the PSP's backend. One important piece of information is how much money to collect. (b) Another important piece of information is the redirect URL. This is the web page URL that is called when the payment is complete. When the PSP's JavaScript finishes the payment, it redirects the browser to the redirect URL. Usually, the redirect URL is an e-commerce web page that shows the status of the checkout. Note that the redirect URL is different from the webhook [^11] URL in step 9.
 
 ![Figure 11.5: Hosted payment page by Stripe](assets/fig_11_5.png)
-*Figure 11.5: Hosted payment page by Stripe*
+_Figure 11.5: Hosted payment page by Stripe_
 
 6. The user fills in the payment details on the PSP's web page, such as the credit card number, holder's name, expiration date, etc, then clicks the pay button. The PSP starts the payment processing.
 7. The PSP returns the payment status.
-8. The web page is now redirected to the redirect URL. The payment status that is received in step 7 is typically appended to the URL. For examples the full redirect URL could be (121: https://your-company.com/?tokenID=J10UIQ123NSF&payResult=X32
+8. The web page is now redirected to the redirect URL. The payment status that is received in step 7 is typically appended to the URL. For examples the full redirect URL could be [^12]: https://your-company.com/?tokenID=J10UIQ123NSF&payResult=X32
 9. Asynchronously, the PSP calls the payment service with the payment status via a webhook. The webhook is an URL on the payment system side that was registered with the PSP during the initial setup with the PSP. When the payment system receives payment events through the webhook, it extracts the payment status and updates the payment_order_status field in the Payment Order database table.
 
 So far, we explained the happy path of the hosted payment page. In reality, the network connection could be unreliable and all 9 steps above could fail. Is there any systematic way to handle failure cases? The answer is reconciliation.
@@ -313,7 +313,7 @@ The answer is reconciliation. is a practice that periodically comparcs the state
 Every night the PSP or banks send a settlement file to their clients. The settlement file contains the balance of the bank account, together with all the transactions that took place on this bank account during the day. The reconciliation system parses the settlement file and compares the details with the ledger system. Figure 11.6 below shows where the reconciliation process fits in the system.
 
 ![Figure 11.6: Reconciliation](assets/fig_11_6.png)
-*Figure 11.6: Reconciliation*
+_Figure 11.6: Reconciliation_
 
 Reconciliation is also used to verify that the payment system is internally consistent. For example, the states in the ledger and wallet might diverge and we could use the reconciliation system to detect any discrepancy.
 
@@ -328,7 +328,7 @@ To fix mismatches found during reconciliation, we usually rely on the finance te
 As discussed previously, an end-to-end payment request flows through many components and involves both internal and external parties. While in most cases a payment request would complete in seconds, there are situations where a payment request would stall and sometimes take hours or days before it is completed or rejected. Here are some examples where a payment request could take longer than usual:
 
 - PSP deems a payment request high risk and requires a human to review it.
-- A credit card requires extra protection like 3D Secure Authentication [13] which requires extra details from a card holder to verify a purchase.
+- A credit card requires extra protection like 3D Secure Authentication [^13] which requires extra details from a card holder to verify a purchase.
 
 The payment service must be able to handle these payment requests that take a long time to process. If the buy page is hosted by an external PSP, which is quite common these days, the PSP would handle these long-running payment requests in the following ways:
 
@@ -359,15 +359,15 @@ Asynchronous communication can be divided into two categories:
 - Single receiver: each request (message) is processed by one receiver or service. It's usually implemented via a shared message queue. The message queue can have multiple subscribers, but once a message is processed, it gets removed from the queue. Let's take a 100k at a concrete example. In Figure 11.7, service A and service B both subscribe to a shared message queue. When ml and rn2 are consumed by service A and service B respectively, both messages are removed from the queue as shown in Figure 11.8.
 
 ![Figure 11.7: Message queue](assets/fig_11_7.png)
-*Figure 11.7: Message queue*
+_Figure 11.7: Message queue_
 
 ![Figure 11.8: Single receiver for each message](assets/fig_11_8.png)
-*Figure 11.8: Single receiver for each message*
+_Figure 11.8: Single receiver for each message_
 
 - Multiple receivers: each request (message) is processed by multiple receivers or services. Kafka works well here. When consumers receive messages, they are not removed from Kafka. The same message can be processed by different services. This model maps well to the payment system, as the same request might trigger multiple side effects such as sending push notifications, updating financial reporting, analytics. etc. An example is illustrated in Figure 11.9. Payment events are published to Kafka and consumed by different services such as the payment system. analytics
 
 ![Figure 11.9: Multiple receivers for the same message](assets/fig_11_9.png)
-*Figure 11.9: Multiple receivers for the same message*
+_Figure 11.9: Multiple receivers for the same message_
 
 Generally speaking, synchronous communication is simpler in design, but it doesn't allow services to be autonomous. As the dependency graph grows, the overall performance suffers. Asynchronous communication trades design simplicity and consistency for scalability and failure resilience. For a large-scale payment system with complex business logic and a large number of third-party dependencies, asynchronous communication is a better choice.
 
@@ -384,10 +384,10 @@ Having a definitive payment state at any stage of the payment cycle is crucial. 
 To gracefully handle failures, we utilize the retry queue and dead letter queue, as shown in Figure 11.10.
 
 - Retry queue: retryable errors such as transient errors are routed to a retry queue.
-- Dead letter queue [14]: if a message fails repeatedly, it eventually lands in the dead letter queue. A dead letter queue is useful for debugging and isolating problematic messages for inspection to determine why they were not processed successfully.
+- Dead letter queue [^14]: if a message fails repeatedly, it eventually lands in the dead letter queue. A dead letter queue is useful for debugging and isolating problematic messages for inspection to determine why they were not processed successfully.
 
 ![Figure 11.10: Handle failed payments](assets/fig_11_10.png)
-*Figure 11.10: Handle failed payments*
+_Figure 11.10: Handle failed payments_
 
 1. Check whether the failure is retryable.
 
@@ -398,11 +398,11 @@ To gracefully handle failures, we utilize the retry queue and dead letter queue,
 
 (a) Ifthe retry count doesn't exceed the threshold, the event is routed to the retry queue. (b) Ifthe retry count exceeds the threshold, the event is put in the dead letter queue. Those failed events might need to be investigated.
 
-If you are interested in a real-world example of using those queues, take a look at Uber's payment system that utilizes Kafka to meet the reliability and fault-tolerance requirements [15).
+If you are interested in a real-world example of using those queues, take a look at Uber's payment system that utilizes Kafka to meet the reliability and fault-tolerance requirements [^15].
 
 ### Exactly-once delivery
 
-One of the most serious problems a payment system can have is to double charge a customer. It is important to guarantee in our design that the payment system executes a payment order exactly-once [16].
+One of the most serious problems a payment system can have is to double charge a customer. It is important to guarantee in our design that the payment system executes a payment order exactly-once [^16].
 
 At first glance, exactly-once delivery seems very hard to tackle, but if we divide the problem into two parts, it is much easier to solve. Mathematically, an operation is executed exactly-once if:
 
@@ -414,14 +414,14 @@ We will explain how to implement at-least-once using retry, and at-most-once usi
 Retry Occasionally, we need to retry a payment transaction due to network errors or timeout. Retry provides the at-least-once guarantee, For exatnple, as shown in Figure 1 1.1 1, where the client tries to make a $10 pavmcnt. but the payment request keeps failing duc to a poor network connection. In this exanll)lc. the network eventually recovered and the request succeeded at the fourth atlcmpt.
 
 ![Figure 11.11: Retry](assets/fig_11_11.png)
-*Figure 11.11: Retry*
+_Figure 11.11: Retry_
 
 Deciding the appropriate time intervals between retries is important. Here are a few common retry strategies.
 
 - Immediate retry: client immediately resends a request.
 - Fixed intervals: wait a fixed amount of time between the time of the failed payment and a new retry attempt.
 - Incremental intervals: client waits for a short time for the first retry, and then incrementally increases the time for subsequent retries.
-- Exponential backoff [17]: double the waiting time between retries after each failed retry. For example, when a request fails for the first time, we retry after 1 second; if it fails a second time, we wait 2 seconds before the next retry; if it fails a third time, we wait 4 seconds before another retry.
+- Exponential backoff [^17]: double the waiting time between retries after each failed retry. For example, when a request fails for the first time, we retry after 1 second; if it fails a second time, we wait 2 seconds before the next retry; if it fails a third time, we wait 4 seconds before another retry.
 - Cancel; the client can cancel the request. This is a common practice when the failure is permanent or repeated requests are unlikely to be successful.
 
 Determining the appropriate retry strategy is difficult. There is no "one size fits all" solution. As a general guideline, use exponential backoffifthe network issue is unlikely to be resolved in a short amount of time. Overly aggressive retry strategies waste computing resources and can cause service overload. A good practice is to provide an error code gith n Retry-After header.
@@ -438,10 +438,10 @@ In order to avoid double payment. the payment has to be executed at-most-once. T
 
 idempotency is key to ensuring the at-most-once guarantee. According to Wikipedia,
 
-- Idempotence is the property of certain operations in mathematics and computer science whereby they can be applied multiple times without changing the result beyond the inihal application" (18]. From an API standpoint, idempotency means clients can make the same call repeatedly and produce the same result. For communication between clients (web and mobile applications) and servers, an idempotency key is usually a unique value that is generated by the client and expires after a certain period of time. A UUID is commonly used as an idempotency key and it is recommended by many tech companies such as Stripe [19] and PayPal [20]. To perform an idempotent payment request, an idempotency key is added to the HTTP header: <idempotency-key: key_value>. Now that we understand the basics of idempotency, let's take a look at how it helps to solve the double payment issues mentioned above. Scenario I: what if a customer clicks the "pay" button quickly twice? In Figure 11.12, when a user clicks "pay," an idempotency key is sent to the payment system as part of the HTTP request. In an e-commerce website, the idempotency key is usually the ID of the shopping cart right before the checkout. For the second request, it's treated as a retry because the payment system has already seen the idempotency key. When we include a previously specified idempotency key In the request header, the payment system returns the latest status of the previous request.
+- Idempotence is the property of certain operations in mathematics and computer science whereby they can be applied multiple times without changing the result beyond the inihal application" [^18]. From an API standpoint, idempotency means clients can make the same call repeatedly and produce the same result. For communication between clients (web and mobile applications) and servers, an idempotency key is usually a unique value that is generated by the client and expires after a certain period of time. A UUID is commonly used as an idempotency key and it is recommended by many tech companies such as Stripe [^19] and PayPal [^20]. To perform an idempotent payment request, an idempotency key is added to the HTTP header: <idempotency-key: key_value>. Now that we understand the basics of idempotency, let's take a look at how it helps to solve the double payment issues mentioned above. Scenario I: what if a customer clicks the "pay" button quickly twice? In Figure 11.12, when a user clicks "pay," an idempotency key is sent to the payment system as part of the HTTP request. In an e-commerce website, the idempotency key is usually the ID of the shopping cart right before the checkout. For the second request, it's treated as a retry because the payment system has already seen the idempotency key. When we include a previously specified idempotency key In the request header, the payment system returns the latest status of the previous request.
 
 ![Figure 11.12: Idempotency](assets/fig_11_12.png)
-*Figure 11.12: Idempotency*
+_Figure 11.12: Idempotency_
 
 If multiple concurrent requests are detected with the same idempotency key, only one request is processed and the others receive the 429 Too Many Requests status code.
 
@@ -481,21 +481,21 @@ If data is replicated, replication lag could cause inconsistent data between the
 
 l. Serve both reads and writes from the primary database only. This approach is easy to set up, but the obvious drawback is scalability. Replicas are used to ensure data reliability, but they don't serve any traffic, which wastes resources.
 
-2. Ensure all replicas are always in-sync. We could use consensus algorithms such as Paxos [21] and Raft [22], or use consensus-based distributed databases such as YugabyteDB [23] or CockroachDB [24].
+2. Ensure all replicas are always in-sync. We could use consensus algorithms such as Paxos [^21] and Raft [^22], or use consensus-based distributed databases such as YugabyteDB [^23] or CockroachDB [^24].
 
 ### Payment security
 
 Payment security is very important. In the final part of this system design, we briefly cover a few techniques for combating cyberattacks and card thefts.
 
-Solution Problem Request 'response eavesdropping Use HTTPS Enforce encryption and integrity Data tampering monitoring Use SSL with certificatc pinning Man-in-the-middle attack Database replication across multiple regions and take snapshots of Data loss data Distributed denial-of-service attack Rate limiting and firewall [25] (DDoS) Tokenization. Instead of using real card numbers, tokens are stored Card theft and used for payment PCI DSS is an information secu- PCJ compliance rity standard for organizations that
+Solution Problem Request 'response eavesdropping Use HTTPS Enforce encryption and integrity Data tampering monitoring Use SSL with certificatc pinning Man-in-the-middle attack Database replication across multiple regions and take snapshots of Data loss data Distributed denial-of-service attack Rate limiting and firewall [^25] (DDoS) Tokenization. Instead of using real card numbers, tokens are stored Card theft and used for payment PCI DSS is an information secu- PCJ compliance rity standard for organizations that
 
-|  | handle branded credit cards |
-| --- | --- |
-|  | Address verification, card verifica- |
-| Fraud | tion value (CVV), user behavior |
-|  | analysis, etc. [26] [27] |
+|       | handle branded credit cards          |
+| ----- | ------------------------------------ |
+|       | Address verification, card verifica- |
+| Fraud | tion value (CVV), user behavior      |
+|       | analysis, etc. [^26] [^27]             |
 
-*Table 11.6: Payment security*
+_Table 11.6: Payment security_
 
 ## Step 4 - Wrap Up
 
@@ -507,12 +507,10 @@ A payment system is extremely complex. Even though we have covered many topics, 
 - Alerting. When something abnormal occurs, it is important to alert on-call developers so they respond promptly.
 - Debugging tools. "Why does a payment fail?" is a common question. To make debugging easier for engineers and customer support, it is important to develop tools that allow staff to review the transaction status, processing server history, PSP records, etc. ofa payment transaction.
 - Currency exchange. Currency exchange is an important consideration when designing a payment system for an international user base.
-- Geography. Different regions might have completely different sets ofpayment meth-
+- Geography. Different regions might have completely different sets ofpayment methods
 
-Ods-
-
-- Cash payment. Cash payment is very common in India. Brazil, and sotne other coun tncs. t Tber (28) and Airbnb 1291 wrote detailed engineering blogs About how they handled cash-based payment.
-- Google/Apple pay integration. Please read [30] if interested.
+- Cash payment. Cash payment is very common in India. Brazil, and sotne other coun tncs. t Tber [^28] and Airbnb [^29] wrote detailed engineering blogs About how they handled cash-based payment.
+- Google/Apple pay integration. Please read [^30] if interested.
 
 Congratulations on getting this far! Now give yourself a pat on the back. Good job!
 
@@ -524,57 +522,35 @@ pawn flow functional req pay-out flow reliability: handle failed payments step I
 
 PSP integration reconciliation handling payment processing delays communication among internal services keep payment safe step 3 handle failed payments retry queue and dead letter queue retry exactly-once delivery idempotency consistency payment security step 4
 
-## wrap up
-
 ## Reference Material
 
-- [1] Payment system. https://en.wikipedia.org/wikifPayment_systcm.
-- [2] AML/CFT. https://cn.wikipcdia.org/wiki/Moncy_laundering.
-- [3] Card scheme. https://en.wikipedia.org/wiki/Card_scheme,
-
-14) ISO 4217. https://en.wikipedia.org/wiki/ISO_4217.
-
-- [5] Stripe API Reference. https://stripe.com/docs/api.
-- [6] Double-entry bookkeeping. https://en.wikipedia.org/wiki/Double-entry_bookkee
-
-Ping.
-
-- [7] Books. an immutable double-entry accounting database service. https://developer.
-
-squareup.com/blog/books-an-immutable-double-entry-accounting- database- serv ice/.
-
-[S) Payment Card Industry Data Security Standard. https://en.wikipedia.org/wiki/Pa yment_Card_Industry_Data_Security_Standard.
-
-- [9] Tipalti. https://tipalti.com/.
-
-110) Nonce. https://en.wikipedia.org/wiki/Cryptographic_nonce. [II] Webhooks. https://stripe.com/docs/webhooks.
-
-- [12] Customize your success page. https://stripe.com/docs/payments/checkout/custom
-
--success-page.
-
-- [13] 3D Secure. https://en.wikipedia.org/wiki/3-D_Secure.
-- [14] Kafka Connect Deep Dive — Error Handling and Dead Letter Queues. https://www.
-
-confluent.io/blog/kafka-connect-deep-dive-error-handling-dead-letter-queues/.
-
-- [15] Reliable Processing in a Streaming Payment System. https://www.youtube.com/wa
-- [16] Chain Services with Exactly-Once Guarantees. https://www.confluent.io/blog/ch ain-services-exactly-guarantees/.
-- [17] Exponential backoff. https://en.wikipedia.org/wiki/Exponential_backoff.
-- [18] Idempotence. https://en.wikipedia.org/wiki/ldempotence.
-
-119] Stripe idempotent requests. https://stripe.com/docs/api/idempotent_requests.
-
-- [20] Idempotency. https://developer.paypal.com/docs/platforms/develop/idempotency/.
-- [21] Paxos. https://en.wikipedia.org/wiki/Paxos_(computer_science).
-- [22] Raft. https://raft.github.io/.
-- [23] YogabyteDB. https://www.yugabyte.com/.
-- [24] Cockroachdb. https://www.cockroachlabs.com/.
-- [25] What is DDoS attack. https://www.cloudflare.com/learning/ddos/what-is-a-ddosattack'.
-- [26] How Payment Gateways Can Detect and Prevent ()nline Fraud. https://www.char gebee.com/blog/optimize-online-billing-stop-onlinc-fraud/.
-- [27] Advanced Technologies for Detecting and Preventing Fraud at Uber https://cng.ub er.com/advanced- technologies-detecting-preventing-fraud-uber/.
-
-[28] Re-Architecting Cash and Digital Wallet Payments for India with Uber Engineering. https://eng.uber.com/india-payments/.
-
-- [29] Scaling Airbnb's Payment Platform. https://medium.com/airbnb-engineering/scal ing-airbnbs-payment-platform-43ebfc99b324.
-- [30] Payments Integration at Uber: A Case Study — Gergely Orosz. https://www.youtub e.com/watch?v=yooCE5BOSRA.
+[^1]: [Payment system](https://en.wikipedia.org/wiki/Payment_system)
+[^2]: [AML/CFT](https://en.wikipedia.org/wiki/Money_laundering)
+[^3]: [Card scheme](https://en.wikipedia.org/wiki/Card_scheme)
+[^4]: [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
+[^5]: [Stripe API Reference](https://stripe.com/docs/api)
+[^6]: [Double-entry bookkeeping](https://en.wikipedia.org/wiki/Double-entry_bookkeeping)
+[^7]: [Books, an immutable double-entry accounting database service](https://developer.squareup.com/blog/books-an-immutable-double-entry-accounting-database-service/)
+[^8]: [Payment Card Industry Data Security Standard](https://en.wikipedia.org/wiki/Payment_Card_Industry_Data_Security_Standard)
+[^9]: [Tipalti](https://tipalti.com/)
+[^10]: [Nonce](https://en.wikipedia.org/wiki/Cryptographic_nonce)
+[^11]: [Webhooks](https://stripe.com/docs/webhooks)
+[^12]: [Customize your success page](https://stripe.com/docs/payments/checkout/custom-success-page)
+[^13]: [3D Secure](https://en.wikipedia.org/wiki/3-D_Secure)
+[^14]: [Kafka Connect Deep Dive — Error Handling and Dead Letter Queues](https://www.confluent.io/blog/kafka-connect-deep-dive-error-handling-dead-letter-queues/)
+[^15]: [Reliable Processing in a Streaming Payment System](https://www.youtube.com/watch?v=5TD8m7w1xE0&list=PLLEUtp5eGr7Dz3fWGUpiSiG3d_WgJe-KJ)
+[^16]: [Chain Services with Exactly-Once Guarantees](https://www.confluent.io/blog/chain-services-exactly-guarantees/)
+[^17]: [Exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff)
+[^18]: [Idempotence](https://en.wikipedia.org/wiki/Idempotence)
+[^19]: [Stripe idempotent requests](https://stripe.com/docs/api/idempotent_requests)
+[^20]: [Idempotency](https://developer.paypal.com/docs/platforms/develop/idempotency/)
+[^21]: [Paxos](https://en.wikipedia.org/wiki/Paxos_(computer_science))
+[^22]: [Raft](https://raft.github.io/)
+[^23]: [YugabyteDB](https://www.yugabyte.com/)
+[^24]: [CockroachDB](https://www.cockroachlabs.com/)
+[^25]: [What is DDoS attack](https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/)
+[^26]: [How Payment Gateways Can Detect and Prevent Online Fraud](https://www.chargebee.com/blog/optimize-online-billing-stop-online-fraud/)
+[^27]: [Advanced Technologies for Detecting and Preventing Fraud at Uber](https://eng.uber.com/advanced-technologies-detecting-preventing-fraud-uber/)
+[^28]: [Re-Architecting Cash and Digital Wallet Payments for India with Uber Engineering](https://eng.uber.com/india-payments/)
+[^29]: [Scaling Airbnb's Payment Platform](https://medium.com/airbnb-engineering/scaling-airbnbs-payment-platform-43ebfc99b324)
+[^30]: [Payments Integration at Uber: A Case Study — Gergely Orosz](https://www.youtube.com/watch?v=yooCE5B0SRA)
